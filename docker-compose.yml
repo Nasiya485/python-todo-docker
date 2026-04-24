@@ -1,0 +1,13 @@
+
+
+services:
+  todo-app:
+    build: .
+    container_name: python-todo-app
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./todos.json:/app/todos.json
+    restart: always
+    environment:
+      - FLASK_ENV=production

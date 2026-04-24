@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "title": "Bath",
+    "completed": true,
+    "created_at": "2026-04-24 11:50:29"
+  },
+  {
+    "id": 2,
+    "title": "Organize",
+    "completed": false,
+    "created_at": "2026-04-24 11:50:36"
+  }
+]

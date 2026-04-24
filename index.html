@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo App</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 50px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1 { text-align: center; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 10px; border: 2px solid #ddd; border-radius: 5px; }
+        button { padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .todo { padding: 10px; margin: 10px 0; background: #f9f9f9; border-radius: 5px; display: flex; justify-content: space-between; }
+        .completed { text-decoration: line-through; color: #888; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Todo App</h1>
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Enter a task...">
+            <button onclick="addTask()">Add Task</button>
+        </div>
+        <div id="todoList"></div>
+    </div>
+    <script>
+        let tasks = [];
+        let nextId = 1;
+        
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const title = input.value.trim();
+            if (title) {
+                tasks.push({ id: nextId++, title, completed: false });
+                input.value = '';
+                render();
+            }
+        }
+        
+        function completeTask(id) {
+            tasks = tasks.map(t => t.id === id ? {...t, completed: true} : t);
+            render();
+        }
+        
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            render();
+        }
+        
+        function render() {
+            const container = document.getElementById('todoList');
+            if (tasks.length === 0) {
+                container.innerHTML = '<p style="text-align:center;color:#888;">✨ No tasks. Add one above!</p>';
+                return;
+            }
+            
+            container.innerHTML = tasks.map(task => `
+                <div class="todo">
+                    <span class="${task.completed ? 'completed' : ''}">${task.title}</span>
+                    <div>
+                        ${!task.completed ? `<button onclick="completeTask(${task.id})" style="background:green; margin-right:5px;">✓</button>` : ''}
+                        <button onclick="deleteTask(${task.id})" style="background:red;">🗑</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        render();
+    </script>
+</body>
+</html>
